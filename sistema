@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lemos Galeteria & Espetinhos — PDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #111111;
+    --orange: #F26A21;
+    --beige: #F5E6D0;
+    --white: #FFFFFF;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --dark4: #2A2A2A;
+    --disabled: #3A3020;
+    --danger: #E03E3E;
+    --success: #2ECC71;
+  }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    background: var(--bg);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    touch-action: manipulation;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--bg);
+    border-bottom: 3px solid var(--orange);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    min-height: 64px;
+  }
+  .logo-wrap { text-align: center; line-height: 1.1; }
+  .logo-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(16px, 3.5vw, 26px);
+    color: var(--orange);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .logo-fire { font-size: 1.1em; }
+  .logo-tagline {
+    font-size: clamp(9px, 1.8vw, 12px);
+    color: var(--beige);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+  .header-badge {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1;
+    cursor: pointer;
+    animation: none;
+  }
+  .header-badge.pulse { animation: pulse 1.4s infinite; }
+  .header-badge span:first-child { font-size: 16px; font-weight: 700; }
+  .header-badge span:last-child { font-size: 8px; font-weight: 600; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242,106,33,0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(242,106,33,0); }
+  }
+  .header-nav { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; }
+  .nav-btn {
+    background: var(--dark3);
+    border: 1px solid var(--dark4);
+    color: var(--beige);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .nav-btn.active { background: var(--orange); color: var(--white); border-color: var(--orange); }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; flex: 1; overflow: hidden; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ─── LOGIN ─── */
+  #screen-login {
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+  }
+  .login-box {
+    width: min(340px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .login-logo {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .login-logo .fire-big { font-size: 56px; display: block; margin-bottom: 4px; }
+  .login-logo .brand { font-family: 'Anton', sans-serif; font-size: 28px; color: var(--orange); letter-spacing: 1px; }
+  .login-logo .tagline { font-size: 11px; color: var(--beige); letter-spacing: 4px; text-transform: uppercase; opacity: 0.7; margin-top: 4px; }
+  .login-divider { width: 60px; height: 2px; background: var(--orange); border-radius: 2px; }
+  .login-label { font-size: 12px; color: var(--beige); letter-spacing: 2px; text-transform: uppercase; align-self: flex-start; }
+  .login-input {
+    width: 100%;
+    background: var(--dark3);
+    border: 2px solid var(--dark4);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 22px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-input:focus { border-color: var(--orange); }
+  .login-btn {
+    width: 100%;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 18px;
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .login-btn:active { transform: scale(0.97); opacity: 0.9; }
+  .login-error { color: var(--danger); font-size: 13px; text-align: center; min-height: 18px; }
+
+  /* ─── PDV LAYOUT ─── */
+  #screen-pdv { flex-direction: row; overflow: hidden; }
+  .pdv-products {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pdv-products::-webkit-scrollbar { width: 4px; }
+  .pdv-products::-webkit-scrollbar-track { background: var(--dark2); }
+  .pdv-products::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+  .cat-label {
+    font-family: 'Anton', sans-serif;
+    font-size: 13px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 0 6px;
+    border-bottom: 1px solid var(--dark4);
+  }
+  .cat-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 4px 0 10px;
+    position: sticky; top: 0; background: var(--bg); z-index: 5;
+  }
+  .cat-chip {
+    background: var(--dark3);
+    border: 1px solid var(--dark4);
+    color: var(--beige);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all .15s;
+  }
+  .cat-chip:hover { border-color: var(--orange); }
+  .cat-chip.sel { background: var(--orange); color: var(--white); border-color: var(--orange); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+  }
+  .product-btn {
+    background: var(--orange);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 6px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.1s;
+    touch-action: manipulation;
+    position: relative;
+    min-height: 90px;
+  }
+  .product-btn:active:not(:disabled) { transform: scale(0.94); }
+  .product-btn:disabled { background: var(--disabled); cursor: not-allowed; opacity: 0.55; }
+  .product-btn .p-icon { font-size: 28px; line-height: 1; }
+  .product-btn .p-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .product-btn .p-price {
+    font-size: 10px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 700;
+  }
+  .product-btn .no-stock-tag {
+    position: absolute;
+    top: 5px; right: 5px;
+    background: rgba(0,0,0,0.5);
+    color: var(--beige);
+    font-size: 8px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ORDER PANEL ─── */
+  .pdv-panel {
+    width: 260px;
+    min-width: 220px;
+    background: var(--dark2);
+    border-left: 2px solid var(--dark4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 15px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--dark4);
+    flex-shrink: 0;
+  }
+  .panel-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .panel-items::-webkit-scrollbar { width: 3px; }
+  .panel-items::-webkit-scrollbar-thumb { background: var(--orange); }
+  .panel-empty {
+    text-align: center;
+    color: rgba(255,255,255,0.25);
+    font-size: 12px;
+    margin-top: 30px;
+    line-height: 2;
+  }
+  .order-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--dark3);
+    border-radius: 8px;
+    padding: 7px 8px;
+  }
+  .order-item .oi-icon { font-size: 18px; }
+  .order-item .oi-name { flex: 1; font-size: 11px; line-height: 1.3; }
+  .order-item .oi-controls { display: flex; align-items: center; gap: 4px; }
+  .qty-btn {
+    background: var(--dark4);
+    border: 1px solid #444;
+    color: var(--white);
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: manipulation;
+  }
+  .qty-btn:active { background: var(--orange); }
+  .oi-qty { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; }
+  .oi-sub { font-size: 10px; color: var(--beige); min-width: 44px; text-align: right; }
+  .panel-total {
+    padding: 10px 14px;
+    border-top: 1px solid var(--dark4);
+    flex-shrink: 0;
+  }
+  .total-row { display: flex; justify-content: space-between; align-items: center; }
+  .total-label { font-size: 12px; color: var(--beige); }
+  .total-val {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    color: var(--orange);
+  }
+  .finalize-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .finalize-btn:active { transform: scale(0.97); opacity: 0.9; }
+  .finalize-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .clear-btn {
+    margin-top: 6px;
+    width: 100%;
+    background: transparent;
+    color: rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  /* ─── PAYMENT SCREEN ─── */
+  #screen-payment {
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .payment-box {
+    width: min(960px, 100%);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .payment-box .pay-title { grid-column: 1 / -1; }
+  .pay-col-left, .pay-col-right { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (min-width: 900px) {
+    .payment-box { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); align-items: start; }
+  }
+  .pay-summary-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    color: var(--beige);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .pay-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--dark4);
+    padding-bottom: 10px;
+  }
+  .pay-summary {
+    background: var(--dark3);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .pay-sum-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--beige); padding: 3px 0; }
+  .pay-sum-total { font-size: 15px; color: var(--white); font-family: 'Anton', sans-serif; }
+  .pay-sum-total span { color: var(--orange); font-size: 22px; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pay-method-btn {
+    background: var(--dark3);
+    border: 2px solid var(--dark4);
+    border-radius: 12px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .pay-method-btn.selected { border-color: var(--orange); background: rgba(242,106,33,0.12); }
+  .pay-method-btn .pm-icon { font-size: 28px; }
+  .pay-method-btn .pm-label { font-size: 13px; font-weight: 700; }
+  .pay-extra { display: flex; flex-direction: column; gap: 10px; }
+  .pay-field-label { font-size: 11px; color: var(--beige); letter-spacing: 2px; text-transform: uppercase; }
+  .pay-input {
+    background: var(--dark3);
+    border: 2px solid var(--dark4);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 20px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .pay-input:focus { border-color: var(--orange); }
+  .troco-display {
+    background: rgba(46,204,113,0.1);
+    border: 1px solid rgba(46,204,113,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .troco-label { font-size: 12px; color: var(--beige); }
+  .troco-val { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--success); }
+  .confirm-btn {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .confirm-btn:active { transform: scale(0.97); opacity: 0.9; }
+  .confirm-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .back-btn {
+    background: transparent;
+    color: var(--beige);
+    border: 1px solid var(--dark4);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  /* ─── SUCCESS ─── */
+  #screen-success {
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+  }
+  .success-icon { font-size: 90px; animation: popIn 0.4s ease; }
+  @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .success-title { font-family: 'Anton', sans-serif; font-size: 36px; color: var(--orange); letter-spacing: 2px; }
+  .success-sub { font-size: 14px; color: var(--beige); opacity: 0.8; }
+  .success-next {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 18px 48px;
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* ─── ADMIN ─── */
+  #screen-admin, #screen-cardapio, #screen-clientes, #screen-comandas { overflow-y: auto; }
+  .admin-wrap { padding: 14px; display: flex; flex-direction: column; gap: 16px; max-width: 800px; margin: 0 auto; }
+  #screen-cardapio .products-table { max-height: calc(100vh - 240px); overflow-y: auto; padding-right: 4px; }
+  .cmd-search { width:100%; background:var(--dark3); border:1px solid var(--dark4); color:var(--white); border-radius:8px; padding:10px 12px; font-size:14px; outline:none; font-family:'Montserrat',sans-serif; }
+  .cmd-search:focus { border-color:var(--orange); }
+  .cmd-status { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; letter-spacing:1px; text-transform:uppercase; font-weight:700; }
+  .cmd-status.aberta { background:rgba(46,204,113,0.15); color:var(--success); border:1px solid var(--success); }
+  .cmd-status.fechada { background:rgba(255,255,255,0.08); color:var(--beige); border:1px solid var(--dark4); }
+  .cmd-status.cancelada { background:rgba(224,62,62,0.12); color:var(--danger); border:1px solid var(--danger); }
+  .audit-item { font-size:11px; color:var(--beige); background:var(--dark3); border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; gap:2px; }
+  .audit-item .a-top { display:flex; justify-content:space-between; }
+  .audit-item .a-time { opacity:.6; }
+  .sale-row { background:var(--dark3); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+  .sale-row .sr-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .sale-row .sr-total { font-family:'Anton',sans-serif; color:var(--orange); font-size:18px; }
+  .sale-row .sr-items { font-size:11px; color:var(--beige); line-height:1.5; }
+
+  /* ─── PRINT (relatório PDF) ─── */
+  @media print {
+    body * { visibility: hidden !important; }
+    #print-report, #print-report * { visibility: visible !important; }
+    #print-report {
+      position: absolute; left: 0; top: 0; width: 100%;
+      background: #fff !important; color: #000 !important;
+      padding: 20px; font-family: Arial, sans-serif;
+    }
+    #print-report .report-card, #print-report .breakdown-item, #print-report .pending-item {
+      background: #fff !important; border: 1px solid #ccc !important; color: #000 !important;
+      box-shadow: none !important;
+    }
+    #print-report .rc-val, #print-report .bi-val, #print-report .bi-label,
+    #print-report .pi-name, #print-report .pi-items, #print-report .pi-total,
+    #print-report .pi-time, #print-report .rc-label, #print-report .rc-icon { color: #000 !important; }
+    #print-report .admin-section-title { color: #c00 !important; border-color: #999 !important; }
+    #print-report .pi-pay-btn, #print-report #btn-print-report { display: none !important; }
+    @page { margin: 12mm; }
+  }
+  .admin-section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 16px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--dark4);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .report-card {
+    background: var(--dark3);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid var(--dark4);
+  }
+  .report-card.highlight { border-color: var(--orange); }
+  .report-card .rc-icon { font-size: 22px; margin-bottom: 4px; }
+  .report-card .rc-label { font-size: 10px; color: var(--beige); letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+  .report-card .rc-val { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--orange); margin-top: 4px; }
+  .report-card .rc-val.white { color: var(--white); }
+  .report-card .rc-val.green { color: var(--success); }
+  .breakdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .breakdown-item {
+    background: var(--dark3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .breakdown-item .bi-label { color: var(--beige); }
+  .breakdown-item .bi-val { font-weight: 700; color: var(--white); }
+  .pending-list { display: flex; flex-direction: column; gap: 8px; }
+  .pending-item {
+    background: var(--dark3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--orange);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pi-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .pi-name { font-size: 14px; font-weight: 700; color: var(--orange); }
+  .pi-time { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .pi-items { font-size: 11px; color: var(--beige); line-height: 1.6; }
+  .pi-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .pi-total { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--orange); }
+  .pi-pay-btn {
+    background: var(--success);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .products-table { display: flex; flex-direction: column; gap: 6px; }
+  .prod-row {
+    background: var(--dark3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .prod-row .pr-icon { font-size: 22px; width: 30px; text-align: center; }
+  .prod-row .pr-name { flex: 1; font-size: 13px; }
+  .prod-row .pr-price { font-size: 13px; color: var(--orange); min-width: 60px; text-align: right; }
+  .prod-row .pr-cat { font-size: 10px; color: var(--beige); opacity: 0.6; min-width: 70px; text-align: center; }
+  .prod-row .pr-stock {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    min-width: 80px;
+    justify-content: flex-end;
+  }
+  .stock-toggle {
+    width: 40px; height: 22px;
+    background: var(--dark4);
+    border-radius: 11px;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .stock-toggle.on { background: var(--success); }
+  .stock-toggle::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    background: var(--white);
+    border-radius: 50%;
+    top: 3px; left: 3px;
+    transition: transform 0.2s;
+  }
+  .stock-toggle.on::after { transform: translateX(18px); }
+  .admin-btn {
+    background: var(--dark3);
+    border: 1px solid var(--dark4);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .admin-btn.danger { border-color: var(--danger); color: var(--danger); }
+  .admin-btn.orange { border-color: var(--orange); color: var(--orange); }
+  .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+  .modal-box {
+    background: var(--dark2);
+    border: 1px solid var(--dark4);
+    border-radius: 16px;
+    padding: 20px;
+    width: min(360px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal-title { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--orange); letter-spacing: 1px; }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btn {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-btn.primary { background: var(--orange); color: var(--white); }
+  .modal-btn.secondary { background: var(--dark4); color: var(--beige); }
+  .modal-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-method {
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid var(--dark4);
+    background: var(--dark3);
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .modal-method:hover, .modal-method.sel { border-color: var(--orange); background: rgba(242,106,33,0.1); }
+
+  /* Edit product modal */
+  .edit-field { display: flex; flex-direction: column; gap: 5px; }
+  .edit-label { font-size: 10px; color: var(--beige); letter-spacing: 1px; text-transform: uppercase; }
+  .edit-input {
+    background: var(--dark3);
+    border: 1px solid var(--dark4);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    width: 100%;
+  }
+  .edit-input:focus { border-color: var(--orange); }
+  .modal-scroll { overflow-y: auto; max-height: 70vh; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark3);
+    border: 1px solid var(--orange);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--white);
+    z-index: 2000;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+    text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── HISTÓRICO CALENDAR ─── */
+  .hist-cal { border-collapse:separate; border-spacing:4px; width:100%; min-width:520px; }
+  .hist-cal th { font-size:11px; color:rgba(255,255,255,0.5); font-weight:600; padding:4px; text-align:center; }
+  .hist-cal td { background: var(--dark3); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:6px; height:56px; vertical-align:top; cursor:pointer; transition:all 0.15s; }
+  .hist-cal td.empty { background:transparent; border:1px dashed rgba(255,255,255,0.05); cursor:default; }
+  .hist-cal td.has-sales { border-color: var(--orange); }
+  .hist-cal td.selected { background: var(--orange); color:#111; }
+  .hist-cal td.selected .hc-total { color:#111; }
+  .hist-cal td .hc-day { font-size:13px; font-weight:bold; }
+  .hist-cal td .hc-total { font-size:11px; color:var(--orange); margin-top:4px; }
+  .hist-cal td.week-total { background: transparent; border:none; cursor:default; text-align:right; padding:6px 4px; font-size:11px; color:rgba(255,255,255,0.6); }
+
+  /* ─── UTILS ─── */
+  .hidden { display: none !important; }
+  .no-data { text-align: center; color: rgba(255,255,255,0.25); font-size: 12px; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header id="main-header">
+  <div class="header-nav" id="header-nav">
+    <button class="nav-btn active" id="nav-pdv" onclick="showScreen('pdv')">🍗 PDV</button>
+    <button class="nav-btn" id="nav-comandas" onclick="showScreen('comandas')">🧾 Comandas</button>
+    <button class="nav-btn" id="nav-historico" onclick="showScreen('historico')">📅 Histórico</button>
+    <button class="nav-btn" id="nav-cardapio" onclick="showScreen('cardapio')">📖 Cardápio</button>
+    <button class="nav-btn" id="nav-clientes" onclick="showScreen('clientes')">👥 Clientes</button>
+    <button class="nav-btn" id="nav-admin" onclick="showScreen('admin')">⚙️ Admin</button>
+  </div>
+  <div id="cloud-status" style="position:absolute;top:8px;right:12px;font-size:11px;color:rgba(255,255,255,0.45);cursor:pointer" onclick="openCloudLogin()"></div>
+  <div class="logo-wrap">
+    <div class="logo-title"><span class="logo-fire">🔥</span> Lemos Galeteria <span style="color:var(--beige);font-size:0.7em">&</span> Espetinhos</div>
+    <div class="logo-tagline">Brasa que Reúne</div>
+  </div>
+  <div class="header-badge hidden" id="pending-badge" onclick="scrollToPending()">
+    <span id="pending-count">0</span>
+    <span>pend</span>
+  </div>
+</header>
+
+<!-- ═══════════════ SCREENS ═══════════════ -->
+
+<!-- LOGIN -->
+<div class="screen active" id="screen-login">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="fire-big">🔥</span>
+      <div class="brand">Lemos</div>
+      <div class="tagline">Brasa que Reúne</div>
+    </div>
+    <div class="login-divider"></div>
+    <label class="login-label">Senha de acesso</label>
+    <input type="password" class="login-input" id="login-pw" placeholder="••••" maxlength="20" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">ENTRAR</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- PDV -->
+<div class="screen" id="screen-pdv">
+  <div class="pdv-products" id="pdv-products">
+    <!-- rendered by JS -->
+  </div>
+  <div class="pdv-panel">
+    <div class="panel-title">🧾 PEDIDO</div>
+    <div class="panel-items" id="panel-items">
+      <div class="panel-empty" id="panel-empty">Nenhum item<br>adicionado ainda 🍽️</div>
+    </div>
+    <div class="panel-total">
+      <div class="total-row">
+        <span class="total-label">TOTAL</span>
+        <span class="total-val" id="panel-total">R$ 0,00</span>
+      </div>
+      <button class="finalize-btn" id="finalize-btn" onclick="goToPayment()" disabled>FINALIZAR →</button>
+      <button class="clear-btn" onclick="clearOrder()">Limpar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="screen" id="screen-payment">
+  <div class="payment-box">
+    <div class="pay-title">💳 FORMA DE PAGAMENTO</div>
+
+    <div class="pay-col-left">
+      <div class="pay-summary-title">🧾 ITENS DO PEDIDO</div>
+      <div class="pay-summary" id="pay-summary"></div>
+    </div>
+
+    <div class="pay-col-right">
+      <div class="edit-field">
+        <label class="pay-field-label">👤 Nome do cliente</label>
+        <input class="pay-input" type="text" id="order-client" list="clients-datalist" autocomplete="off" placeholder="Nome do cliente..." maxlength="60" style="font-size:16px" oninput="onClientNameInput()">
+        <datalist id="clients-datalist"></datalist>
+      </div>
+      <div class="edit-field">
+        <label class="pay-field-label">📦 Tipo de pedido</label>
+        <div class="modal-methods" id="order-type-row">
+          <div class="modal-method sel" data-type="retirada" onclick="selectOrderType(this,'retirada')">🏪 Retirada</div>
+          <div class="modal-method" data-type="entrega" onclick="selectOrderType(this,'entrega')">🛵 Entrega</div>
+        </div>
+      </div>
+      <div class="edit-field hidden" id="order-address-wrap">
+        <label class="pay-field-label">📍 Endereço completo de entrega</label>
+        <input class="pay-input" type="text" id="order-address" list="address-datalist" autocomplete="off" placeholder="Rua, número, bairro, referência..." maxlength="200" style="font-size:15px">
+        <datalist id="address-datalist"></datalist>
+      </div>
+
+      <div class="pay-methods" style="margin-top:6px">
+        <button class="pay-method-btn" onclick="selectPayMethod('dinheiro', this)">
+          <span class="pm-icon">💵</span><span class="pm-label">Dinheiro</span>
+        </button>
+        <button class="pay-method-btn" onclick="selectPayMethod('pix', this)">
+          <span class="pm-icon">📱</span><span class="pm-label">PIX</span>
+        </button>
+        <button class="pay-method-btn" onclick="selectPayMethod('cartao', this)">
+          <span class="pm-icon">💳</span><span class="pm-label">Cartão</span>
+        </button>
+        <button class="pay-method-btn" onclick="selectPayMethod('pendente', this)">
+          <span class="pm-icon">⏳</span><span class="pm-label">Pendente</span>
+        </button>
+      </div>
+      <div class="pay-extra hidden" id="pay-extra"></div>
+      <button class="confirm-btn" id="confirm-btn" onclick="confirmSale()" disabled>CONFIRMAR VENDA 🔥</button>
+      <button class="back-btn" onclick="showScreen('pdv')">← Voltar ao pedido</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- SUCCESS -->
+<div class="screen" id="screen-success">
+  <div class="success-icon">🔥✓</div>
+  <div class="success-title" id="success-title">VENDA CONFIRMADA!</div>
+  <div class="success-sub" id="success-sub"></div>
+  <button class="success-next" onclick="newOrder()">NOVO PEDIDO</button>
+</div>
+
+<!-- ADMIN -->
+<div class="screen" id="screen-admin">
+  <div class="admin-wrap">
+
+    <div id="print-report">
+      <div id="print-header" style="display:none;text-align:center;margin-bottom:14px">
+        <div style="font-size:20px;font-weight:bold">🔥 Lemos Galeteria & Espetinhos</div>
+        <div style="font-size:13px" id="print-date"></div>
+      </div>
+
+      <div>
+        <div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span>📊 RELATÓRIO DO DIA</span>
+          <button id="btn-print-report" class="admin-btn" style="margin:0;padding:8px 14px;font-size:13px" onclick="printReport()">📄 Gerar PDF</button>
+        </div>
+        <div class="report-grid" id="report-grid"></div>
+      </div>
+
+      <div>
+        <div class="admin-section-title">💳 POR FORMA DE PAGAMENTO</div>
+        <div class="breakdown-grid" id="breakdown-grid"></div>
+      </div>
+
+      <div>
+        <div class="admin-section-title">🍗 MAIS VENDIDOS NO DIA</div>
+        <div id="top-products-list"></div>
+      </div>
+
+      <div>
+        <div class="admin-section-title" id="pending-section-title">⏳ PENDENTES</div>
+        <div class="pending-list" id="pending-list"></div>
+      </div>
+    </div>
+
+    <div id="admin-sales-section">
+      <div class="admin-section-title">📋 TODAS AS VENDAS DO DIA</div>
+      <div class="pending-list" id="all-sales-list"></div>
+    </div>
+
+    <div id="admin-audit-section">
+      <div class="admin-section-title">🕵️ AUDITORIA (edições/exclusões)</div>
+      <div id="audit-list" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+
+    <div>
+      <div class="admin-section-title">⚡ AÇÕES</div>
+      <div class="admin-btns">
+        <button class="admin-btn orange" onclick="resetStock()">♻️ Resetar estoque para novo dia</button>
+        <button class="admin-btn danger" onclick="clearDayData()">🗑️ Limpar dados do dia</button>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<!-- CARDÁPIO -->
+<div class="screen" id="screen-cardapio">
+  <div class="admin-wrap">
+    <div>
+      <div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span>📖 GERENCIAR CARDÁPIO</span>
+        <button class="admin-btn" style="margin:0;padding:8px 14px;font-size:13px" onclick="openAddProduct()">➕ Adicionar item</button>
+      </div>
+      <div class="products-table" id="products-table"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTES -->
+<div class="screen" id="screen-clientes">
+  <div class="admin-wrap">
+    <div>
+      <div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span>👥 CLIENTES SALVOS</span>
+        <button class="admin-btn" style="margin:0;padding:8px 14px;font-size:13px" onclick="openAddCustomer()">➕ Novo cliente</button>
+      </div>
+      <div class="pending-list" id="customers-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMANDAS -->
+<div class="screen" id="screen-comandas">
+  <div class="admin-wrap">
+    <div>
+      <div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span>🧾 COMANDAS ABERTAS</span>
+        <button class="admin-btn orange" style="margin:0;padding:8px 14px;font-size:13px" onclick="openNewComanda()">➕ Nova comanda</button>
+      </div>
+      <input class="cmd-search" id="cmd-search" placeholder="🔎 Buscar por cliente..." oninput="renderComandas()">
+      <div class="pending-list" id="comandas-list" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <div class="admin-section-title">📁 HISTÓRICO (fechadas/canceladas)</div>
+      <div class="pending-list" id="comandas-history"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- HISTÓRICO -->
+<div class="screen" id="screen-historico">
+  ...
+</div>
+  <div class="admin-wrap">
+    <div>
+      <div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span>📅 HISTÓRICO DE VENDAS</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="admin-btn" style="margin:0;padding:6px 10px;font-size:13px" onclick="histNav(-1)">◀</button>
+          <div id="hist-month-label" style="font-weight:bold;min-width:130px;text-align:center"></div>
+          <button class="admin-btn" style="margin:0;padding:6px 10px;font-size:13px" onclick="histNav(1)">▶</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,0.75);margin:6px 0 12px">
+        <label><input type="checkbox" id="hist-inc-pend" checked onchange="renderHistorico()"> incluir pendentes</label>
+        <label><input type="checkbox" id="hist-inc-canc" onchange="renderHistorico()"> incluir canceladas</label>
+      </div>
+      <div id="hist-calendar" style="overflow-x:auto"></div>
+      <div id="hist-month-total" style="text-align:right;margin-top:8px;font-weight:bold"></div>
+    </div>
+    <div>
+      <div class="admin-section-title" id="hist-day-title">Selecione um dia</div>
+      <div id="hist-day-list" class="pending-list"></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════ STATE ═══════
+const ADMIN_PASS = '1234';
+const PDV_PASS   = '0000';
+
+let state = {
+  products: [
+    {id:1, name:'Galeto Inteiro',  cat:'Galetos',    icon:'🐔', price:52.00, stock:true},
+    {id:2, name:'Meio Galeto',     cat:'Galetos',    icon:'🍗', price:28.00, stock:true},
+    {id:3, name:'Espeto de Carne', cat:'Espetinhos', icon:'🥩', price:12.00, stock:true},
+    {id:4, name:'Espeto de Frango',cat:'Espetinhos', icon:'🍗', price:10.00, stock:true},
+    {id:5, name:'Espeto de Queijo',cat:'Espetinhos', icon:'🧀', price:9.00,  stock:true},
+    {id:6, name:'Espeto Coração',  cat:'Espetinhos', icon:'🫀', price:10.00, stock:true},
+    {id:7, name:'Espeto Misto',    cat:'Espetinhos', icon:'🍢', price:13.00, stock:true},
+    {id:8, name:'Refrigerante Lata',cat:'Bebidas',   icon:'🥤', price:6.00,  stock:true},
+    {id:9, name:'Água',            cat:'Bebidas',    icon:'💧', price:4.00,  stock:true},
+    {id:10,name:'Suco',            cat:'Bebidas',    icon:'🧃', price:7.00,  stock:true},
+    {id:11,name:'Farofa',           cat:'Acompanhamentos', icon:'🍚', price:8.00, stock:true},
+    {id:12,name:'Vinagrete',        cat:'Acompanhamentos', icon:'🥗', price:6.00, stock:true},
+  ],
+  order: [],
+  sales: [],
+  customers: [],
+  tabs: [],
+  auditLog: [],
+  pendingPayment: null,
+  currentMethod: null,
+  isAdmin: false,
+  nextId: 13,
+  nextCustomerId: 1,
+  nextTabId: 1,
+  closingTabId: null,
+  editingSaleId: null,
+};
+
+function save() {
+  try { localStorage.setItem('lemos_pdv', JSON.stringify(state)); } catch(e) {}
+}
+function load() {
+  try {
+    const d = localStorage.getItem('lemos_pdv');
+    if (d) {
+      const p = JSON.parse(d);
+      state.products  = p.products  || state.products;
+      state.sales     = p.sales     || [];
+      state.customers = p.customers || [];
+      state.tabs      = p.tabs      || [];
+      state.auditLog  = p.auditLog  || [];
+      state.nextId    = p.nextId    || state.nextId;
+      state.nextCustomerId = p.nextCustomerId || (state.customers.length + 1);
+      state.nextTabId = p.nextTabId || ((state.tabs.reduce((m,t)=>Math.max(m,t.id||0),0))+1);
+    }
+  } catch(e) {}
+}
+
+// ═══════ AUTH ═══════
+function doLogin() {
+  const pw = document.getElementById('login-pw').value;
+  if (pw === ADMIN_PASS) {
+    state.isAdmin = true;
+    showMainUI();
+  } else if (pw === PDV_PASS) {
+    state.isAdmin = false;
+    showMainUI();
+  } else {
+    document.getElementById('login-error').textContent = 'Senha incorreta. Tente novamente.';
+    document.getElementById('login-pw').value = '';
+  }
+}
+function showMainUI() {
+  document.getElementById('main-header').style.display = '';
+  document.getElementById('header-nav').style.display = '';
+  const navAdmin = document.getElementById('nav-admin');
+  const navCard  = document.getElementById('nav-cardapio');
+  const navCli   = document.getElementById('nav-clientes');
+  if (state.isAdmin) { navAdmin.classList.remove('hidden'); navCard.classList.remove('hidden'); navCli.classList.remove('hidden'); }
+  else { navAdmin.classList.add('hidden'); navCard.classList.add('hidden'); navCli.classList.add('hidden'); }
+  showScreen('pdv');
+}
+
+// ═══════ SCREENS ═══════
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + name);
+  if (nb) nb.classList.add('active');
+  if (name === 'admin') renderAdmin();
+  if (name === 'cardapio') renderProductsTable();
+  if (name === 'clientes') renderCustomers();
+  if (name === 'comandas') renderComandas();
+  if (name === 'pdv') renderProducts();
+  if (name === 'historico') renderHistorico();
+  if (name === 'payment') { renderPayment(); refreshClientDatalists(); }
+}
+
+function selectOrderType(el, type) {
+  document.querySelectorAll('#order-type-row .modal-method').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+  const wrap = document.getElementById('order-address-wrap');
+  if (type === 'entrega') wrap.classList.remove('hidden');
+  else wrap.classList.add('hidden');
+}
+function getOrderType() {
+  const sel = document.querySelector('#order-type-row .modal-method.sel');
+  return sel ? sel.dataset.type : 'retirada';
+}
+
+// ═══════ PRODUCTS ═══════
+const ALL_CATEGORIES = ['Galetos','Espetinhos','Acompanhamentos','Bebidas'];
+const CAT_ICONS = {'Galetos':'🍗','Espetinhos':'🍢','Acompanhamentos':'🍟','Bebidas':'🥤'};
+let currentCatFilter = 'Todos';
+
+function renderProducts() {
+  const container = document.getElementById('pdv-products');
+  container.innerHTML = '';
+
+  // chips de filtro
+  const present = ALL_CATEGORIES.filter(c => state.products.some(p => p.cat === c));
+  const extras  = [...new Set(state.products.map(p=>p.cat))].filter(c => !ALL_CATEGORIES.includes(c));
+  const cats    = [...present, ...extras];
+  const chipBar = document.createElement('div');
+  chipBar.className = 'cat-chips';
+  const chips = ['Todos', ...cats];
+  chipBar.innerHTML = chips.map(c => {
+    const icon = c==='Todos' ? '🍽️' : (CAT_ICONS[c]||'•');
+    const sel = (c === currentCatFilter) ? ' sel' : '';
+    return `<button class="cat-chip${sel}" onclick="setCatFilter('${c.replace(/'/g,"\\'")}')">${icon} ${c}</button>`;
+  }).join('');
+  container.appendChild(chipBar);
+
+  const showCats = currentCatFilter === 'Todos' ? cats : cats.filter(c => c === currentCatFilter);
+  showCats.forEach(cat => {
+    const prods = state.products.filter(p => p.cat === cat);
+    if (!prods.length) return;
+    const section = document.createElement('div');
+    section.innerHTML = `<div class="cat-label">${CAT_ICONS[cat]||''} ${cat}</div><div class="product-grid"></div>`;
+    container.appendChild(section);
+    const grid = section.querySelector('.product-grid');
+    prods.forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'product-btn';
+      btn.disabled = !p.stock;
+      btn.innerHTML = `
+        ${!p.stock ? '<span class="no-stock-tag">SEM ESTOQUE</span>' : ''}
+        <span class="p-icon">${p.icon}</span>
+        <span class="p-name">${p.name}</span>
+        <span class="p-price">R$ ${p.price.toFixed(2).replace('.',',')}</span>
+      `;
+      btn.onclick = () => addToOrder(p);
+      grid.appendChild(btn);
+    });
+  });
+  renderOrder();
+}
+
+function setCatFilter(c) {
+  currentCatFilter = c;
+  renderProducts();
+}
+
+function addToOrder(product) {
+  const existing = state.order.find(i => i.id === product.id);
+  if (existing) existing.qty++;
+  else state.order.push({...product, qty: 1});
+  renderOrder();
+}
+
+function changeQty(id, delta) {
+  const idx = state.order.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  state.order[idx].qty += delta;
+  if (state.order[idx].qty <= 0) state.order.splice(idx, 1);
+  renderOrder();
+}
+
+function clearOrder() {
+  state.order = [];
+  renderOrder();
+}
+
+function renderOrder() {
+  const container = document.getElementById('panel-items');
+  const empty = document.getElementById('panel-empty');
+  const total = state.order.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('panel-total').textContent = 'R$ ' + total.toFixed(2).replace('.',',');
+  document.getElementById('finalize-btn').disabled = state.order.length === 0;
+  if (state.order.length === 0) {
+    empty.style.display = 'block';
+    Array.from(container.querySelectorAll('.order-item')).forEach(e => e.remove());
+    return;
+  }
+  empty.style.display = 'none';
+  Array.from(container.querySelectorAll('.order-item')).forEach(e => e.remove());
+  state.order.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'order-item';
+    div.innerHTML = `
+      <span class="oi-icon">${item.icon}</span>
+      <span class="oi-name">${item.name}</span>
+      <div class="oi-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="oi-qty">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+      </div>
+      <span class="oi-sub">R$ ${(item.price*item.qty).toFixed(2).replace('.',',')}</span>
+    `;
+    container.appendChild(div);
+  });
+  updatePendingBadge();
+}
+
+// ═══════ PAYMENT ═══════
+function goToPayment() {
+  state.currentMethod = null;
+  showScreen('payment');
+}
+
+function renderPayment() {
+  const total = state.order.reduce((s, i) => s + i.price * i.qty, 0);
+  const sumEl = document.getElementById('pay-summary');
+  let rows = state.order.map(i => `<div class="pay-sum-row"><span>${i.icon} ${i.name} x${i.qty}</span><span>R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</span></div>`).join('');
+  sumEl.innerHTML = rows + `<div class="pay-sum-row pay-sum-total" style="margin-top:8px;border-top:1px solid #333;padding-top:8px"><span>TOTAL</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div>`;
+  document.getElementById('pay-extra').classList.add('hidden');
+  document.getElementById('pay-extra').innerHTML = '';
+  document.getElementById('confirm-btn').disabled = true;
+  document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('selected'));
+  state.currentMethod = null;
+  // reset cliente / tipo / endereço
+  document.getElementById('order-client').value = '';
+  document.getElementById('order-address').value = '';
+  document.querySelectorAll('#order-type-row .modal-method').forEach(m => m.classList.remove('sel'));
+  const retBtn = document.querySelector('#order-type-row .modal-method[data-type="retirada"]');
+  if (retBtn) retBtn.classList.add('sel');
+  document.getElementById('order-address-wrap').classList.add('hidden');
+  // listeners para revalidar
+  ['order-client','order-address'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.oninput = updateConfirmEnabled;
+  });
+}
+
+function updateConfirmEnabled() {
+  const method = state.currentMethod;
+  const btn = document.getElementById('confirm-btn');
+  if (!method) { btn.disabled = true; return; }
+  const tipo = getOrderType();
+  if (tipo === 'entrega' && document.getElementById('order-address').value.trim().length < 3) {
+    btn.disabled = true; return;
+  }
+  if (method === 'pendente' && document.getElementById('order-client').value.trim().length < 2) {
+    btn.disabled = true; return;
+  }
+  if (method === 'dinheiro') {
+    const total = state.order.reduce((s, i) => s + i.price * i.qty, 0);
+    const recv = parseFloat((document.getElementById('cash-input')||{}).value) || 0;
+    btn.disabled = recv < total; return;
+  }
+  btn.disabled = false;
+}
+
+function selectPayMethod(method, btn) {
+  state.currentMethod = method;
+  document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const extra = document.getElementById('pay-extra');
+  const total = state.order.reduce((s, i) => s + i.price * i.qty, 0);
+  extra.classList.remove('hidden');
+  if (method === 'dinheiro') {
+    extra.innerHTML = `
+      <div class="edit-field">
+        <label class="pay-field-label">Valor recebido (R$)</label>
+        <input class="pay-input" type="number" id="cash-input" min="0" step="0.01" placeholder="0,00" oninput="calcTroco(${total})">
+      </div>
+      <div class="troco-display"><span class="troco-label">TROCO</span><span class="troco-val" id="troco-val">R$ 0,00</span></div>
+    `;
+  } else {
+    extra.innerHTML = '';
+  }
+  updateConfirmEnabled();
+}
+
+function calcTroco(total) {
+  const received = parseFloat(document.getElementById('cash-input').value) || 0;
+  const troco = received - total;
+  document.getElementById('troco-val').textContent = 'R$ ' + Math.max(0, troco).toFixed(2).replace('.',',');
+  document.getElementById('troco-val').style.color = troco < 0 ? 'var(--danger)' : 'var(--success)';
+  updateConfirmEnabled();
+}
+
+function confirmSale() {
+  const method = state.currentMethod;
+  const total = state.order.reduce((s, i) => s + i.price * i.qty, 0);
+  const items = [...state.order];
+  const clientName = document.getElementById('order-client').value.trim();
+  const orderType  = getOrderType();
+  const address    = orderType === 'entrega' ? document.getElementById('order-address').value.trim() : '';
+  const sale = {
+    id: Date.now(),
+    items,
+    total,
+    method,
+    clientName,
+    orderType,
+    address,
+    timestamp: new Date().toISOString(),
+    paid: method !== 'pendente',
+  };
+  // Se está fechando uma comanda, vincular
+  if (state.closingTabId) {
+    const tab = state.tabs.find(t => t.id === state.closingTabId);
+    if (tab) {
+      tab.status = 'fechada';
+      tab.closedAt = new Date().toISOString();
+      tab.saleId = sale.id;
+      sale.tabId = tab.id;
+      logAudit('comanda_fechada', `Comanda #${tab.id} (${tab.clientName}) fechada → venda #${sale.id} • ${fmtBRL(total)}`);
+    }
+    state.closingTabId = null;
+  }
+  state.sales.push(sale);
+  if (clientName) upsertCustomerFromSale(clientName, address);
+  save();
+  clearOrder();
+  updatePendingBadge();
+  const sTitle = document.getElementById('success-title');
+  const sSub   = document.getElementById('success-sub');
+  const tipoLbl = orderType === 'entrega' ? '🛵 Entrega' : '🏪 Retirada';
+  if (method === 'pendente') {
+    sTitle.textContent = 'PENDENTE REGISTRADO!';
+    sSub.textContent = `${clientName || 'Cliente'} • ${tipoLbl} • R$ ${total.toFixed(2).replace('.',',')}`;
+  } else {
+    sTitle.textContent = 'VENDA CONFIRMADA!';
+    sSub.textContent = `${methodLabel(method)} • ${tipoLbl} • R$ ${total.toFixed(2).replace('.',',')}`;
+  }
+  showScreen('success');
+  // Abre modal para compartilhar pedido no WhatsApp
+  openWhatsappShare(sale);
+}
+
+function buildWhatsappText(sale) {
+  const tipoLbl = sale.orderType === 'entrega' ? '🛵 *Entrega*' : '🏪 *Retirada*';
+  const data = new Date(sale.timestamp);
+  const hora = data.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  const dataStr = data.toLocaleDateString('pt-BR');
+  let cliente = sale.clientName ? `👤 *Cliente:* ${sale.clientName}\n` : '';
+  // tenta achar telefone no cadastro
+  if (sale.clientName) {
+    const c = (state.customers||[]).find(x => x.name && x.name.toLowerCase() === sale.clientName.toLowerCase());
+    if (c && c.phone) cliente += `📞 *Telefone:* ${c.phone}\n`;
+  }
+  const endereco = sale.orderType === 'entrega' && sale.address ? `📍 *Endereço:* ${sale.address}\n` : '';
+  const itens = sale.items.map(i => `  • ${i.qty}x ${i.icon} ${i.name} — R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}`).join('\n');
+  const pagamento = `💳 *Pagamento:* ${methodLabel(sale.method)}`;
+  const total = `💰 *TOTAL: R$ ${sale.total.toFixed(2).replace('.',',')}*`;
+  return (
+`🔔 *NOVO PEDIDO #${sale.id}* 🔥
+🍗 *Lemos Galeteria & Espetinhos*
+🕒 ${dataStr} às ${hora}
+
+${tipoLbl}
+${cliente}${endereco}
+🛒 *ITENS:*
+${itens}
+
+${total}
+${pagamento}
+
+🙏 Obrigado pela preferência!`
+  );
+}
+
+function openWhatsappShare(sale) {
+  const text = buildWhatsappText(sale);
+  const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  openModal(`
+    <div class="modal-title">📲 Enviar pedido no WhatsApp</div>
+    <div class="modal-scroll" style="display:flex;flex-direction:column;gap:10px">
+      <textarea id="wa-text" readonly style="width:100%;min-height:280px;background:var(--dark2);color:var(--beige);border:1px solid var(--dark4);border-radius:8px;padding:10px;font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.5;resize:vertical">${safe}</textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Fechar</button>
+      <button class="modal-btn primary" id="wa-copy-btn" onclick="copyWhatsappText(this)">📋 Copiar texto</button>
+    </div>
+  `);
+}
+
+function copyWhatsappText(btn) {
+  const ta = document.getElementById('wa-text');
+  if (!ta) return;
+  const text = ta.value;
+  const done = () => {
+    const original = btn.innerHTML;
+    btn.innerHTML = '✅ Copiado!';
+    btn.disabled = true;
+    setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      ta.select(); document.execCommand('copy'); done();
+    });
+  } else {
+    ta.select(); document.execCommand('copy'); done();
+  }
+}
+
+function methodLabel(m) {
+  return {dinheiro:'Dinheiro 💵', pix:'PIX 📱', cartao:'Cartão 💳', pendente:'Pendente ⏳'}[m] || m;
+}
+
+function newOrder() {
+  state.order = [];
+  showScreen('pdv');
+}
+
+// ═══════ PENDING BADGE ═══════
+function updatePendingBadge() {
+  const pending = state.sales.filter(s => !s.paid).length;
+  const badge = document.getElementById('pending-badge');
+  document.getElementById('pending-count').textContent = pending;
+  if (pending > 0) {
+    badge.classList.remove('hidden');
+    badge.classList.add('pulse');
+  } else {
+    badge.classList.add('hidden');
+    badge.classList.remove('pulse');
+  }
+}
+
+function scrollToPending() {
+  showScreen('admin');
+  setTimeout(() => {
+    const el = document.getElementById('pending-section-title');
+    if (el) el.scrollIntoView({behavior:'smooth'});
+  }, 100);
+}
+
+// ═══════ ADMIN ═══════
+function renderAdmin() {
+  renderReport();
+  renderBreakdown();
+  renderTopProducts();
+  renderPendingList();
+  renderAllSales();
+  renderAuditLog();
+  // Vendas/Auditoria: só admin
+  const salesSec = document.getElementById('admin-sales-section');
+  const auditSec = document.getElementById('admin-audit-section');
+  if (salesSec) salesSec.style.display = state.isAdmin ? '' : 'none';
+  if (auditSec) auditSec.style.display = state.isAdmin ? '' : 'none';
+}
+
+function renderReport() {
+  const paid = state.sales.filter(s => s.paid);
+  const pend = state.sales.filter(s => !s.paid);
+  const totalPaid = paid.reduce((s, v) => s + v.total, 0);
+  const totalPend = pend.reduce((s, v) => s + v.total, 0);
+  const totalAll  = totalPaid + totalPend;
+  document.getElementById('report-grid').innerHTML = `
+    <div class="report-card">
+      <div class="rc-icon">💰</div>
+      <div class="rc-label">Recebido</div>
+      <div class="rc-val green">R$ ${totalPaid.toFixed(2).replace('.',',')}</div>
+    </div>
+    <div class="report-card">
+      <div class="rc-icon">⏳</div>
+      <div class="rc-label">Pendente</div>
+      <div class="rc-val" style="color:var(--orange)">R$ ${totalPend.toFixed(2).replace('.',',')}</div>
+    </div>
+    <div class="report-card highlight">
+      <div class="rc-icon">🔥</div>
+      <div class="rc-label">Total Geral</div>
+      <div class="rc-val white">R$ ${totalAll.toFixed(2).replace('.',',')}</div>
+    </div>
+  `;
+}
+
+function renderBreakdown() {
+  const methods = ['dinheiro','pix','cartao'];
+  const labels = {dinheiro:'Dinheiro 💵', pix:'PIX 📱', cartao:'Cartão 💳'};
+  let html = '';
+  methods.forEach(m => {
+    const t = state.sales.filter(s => s.paid && s.method === m).reduce((s, v) => s + v.total, 0);
+    html += `<div class="breakdown-item"><span class="bi-label">${labels[m]}</span><span class="bi-val">R$ ${t.toFixed(2).replace('.',',')}</span></div>`;
+  });
+  const qtd = {dinheiro:0, pix:0, cartao:0};
+  state.sales.filter(s => s.paid).forEach(s => { if (qtd[s.method] !== undefined) qtd[s.method]++; });
+  methods.forEach(m => {
+    html += `<div class="breakdown-item"><span class="bi-label">${labels[m]} (qtd)</span><span class="bi-val">${qtd[m]}</span></div>`;
+  });
+  document.getElementById('breakdown-grid').innerHTML = html;
+}
+
+function renderTopProducts() {
+  const counts = {};
+  state.sales.forEach(s => {
+    s.items.forEach(i => {
+      if (!counts[i.name]) counts[i.name] = {icon: i.icon, qty: 0, total: 0};
+      counts[i.name].qty   += i.qty;
+      counts[i.name].total += i.price * i.qty;
+    });
+  });
+  const sorted = Object.entries(counts).sort((a,b) => b[1].qty - a[1].qty);
+  if (sorted.length === 0) {
+    document.getElementById('top-products-list').innerHTML = '<div class="no-data">Nenhuma venda ainda</div>';
+    return;
+  }
+  document.getElementById('top-products-list').innerHTML = sorted.map(([name, d]) =>
+    `<div class="breakdown-item"><span class="bi-label">${d.icon} ${name}</span><span class="bi-val">${d.qty}x • R$ ${d.total.toFixed(2).replace('.',',')}</span></div>`
+  ).join('');
+}
+
+function renderPendingList() {
+  const pending = state.sales.filter(s => !s.paid);
+  const totalPend = pending.reduce((s, v) => s + v.total, 0);
+  const title = document.getElementById('pending-section-title');
+  title.textContent = `⏳ PENDENTES${pending.length > 0 ? ' ('+pending.length+') — R$ '+totalPend.toFixed(2).replace('.',',') : ''}`;
+  const list = document.getElementById('pending-list');
+  if (pending.length === 0) {
+    list.innerHTML = '<div class="no-data">Nenhum pagamento pendente 🎉</div>';
+    return;
+  }
+  list.innerHTML = pending.map(sale => {
+    const d = new Date(sale.timestamp);
+    const hora = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    const itemsStr = sale.items.map(i => `${i.icon} ${i.name} x${i.qty}`).join(', ');
+    const tipo = sale.orderType === 'entrega' ? '🛵 Entrega' : '🏪 Retirada';
+    const endereco = sale.orderType === 'entrega' && sale.address ? `<div class="pi-items">📍 ${sale.address}</div>` : '';
+    return `
+      <div class="pending-item">
+        <div class="pi-top">
+          <span class="pi-name">👤 ${sale.clientName || 'Cliente'}</span>
+          <span class="pi-time">🕐 ${hora}</span>
+        </div>
+        <div class="pi-items">${tipo}</div>
+        ${endereco}
+        <div class="pi-items">${itemsStr}</div>
+        <div class="pi-bottom">
+          <span class="pi-total">R$ ${sale.total.toFixed(2).replace('.',',')}</span>
+          <button class="pi-pay-btn" onclick="markPaid(${sale.id})">✓ Marcar como pago</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function markPaid(saleId) {
+  showMarkPaidModal(saleId);
+}
+
+function showMarkPaidModal(saleId) {
+  let selected = null;
+  openModal(`
+    <div class="modal-title">💳 Forma de pagamento</div>
+    <p style="font-size:12px;color:var(--beige)">Como este cliente pagou?</p>
+    <div class="modal-methods" id="mark-methods">
+      <div class="modal-method" onclick="selectMarkMethod(this,'dinheiro')">💵 Dinheiro</div>
+      <div class="modal-method" onclick="selectMarkMethod(this,'pix')">📱 PIX</div>
+      <div class="modal-method" onclick="selectMarkMethod(this,'cartao')">💳 Cartão</div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" id="mark-confirm" onclick="confirmMarkPaid(${saleId})" disabled>Confirmar</button>
+    </div>
+  `);
+}
+
+function selectMarkMethod(el, method) {
+  document.querySelectorAll('.modal-method').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+  el.dataset.method = method;
+  window._markMethod = method;
+  document.getElementById('mark-confirm').disabled = false;
+}
+
+function confirmMarkPaid(saleId) {
+  const sale = state.sales.find(s => s.id === saleId);
+  if (sale) {
+    sale.paid = true;
+    sale.method = window._markMethod || 'dinheiro';
+  }
+  save();
+  closeModal();
+  showToast('✅ Pagamento registrado!');
+  renderAdmin(); renderProductsTable();
+  updatePendingBadge();
+}
+
+function renderProductsTable() {
+  const table = document.getElementById('products-table');
+  if (!table) return;
+  const present = ALL_CATEGORIES.filter(c => state.products.some(p => p.cat === c));
+  const extras  = [...new Set(state.products.map(p=>p.cat))].filter(c => !ALL_CATEGORIES.includes(c));
+  const cats    = [...present, ...extras];
+  table.innerHTML = cats.map(cat => {
+    const rows = state.products.filter(p => p.cat === cat).map(p => `
+      <div class="prod-row">
+        <span class="pr-icon">${p.icon}</span>
+        <span class="pr-name">${p.name}</span>
+        <span class="pr-cat">${p.cat}</span>
+        <span class="pr-price">R$ ${p.price.toFixed(2).replace('.',',')}</span>
+        <div class="pr-stock">
+          <span style="font-size:10px;color:var(--beige)">${p.stock ? 'OK' : 'SEM'}</span>
+          <button class="stock-toggle ${p.stock ? 'on' : ''}" onclick="toggleStock(${p.id})" title="Estoque"></button>
+        </div>
+        <button class="admin-btn" style="padding:6px 10px;font-size:11px;margin-left:4px" onclick="openEditProduct(${p.id})">✏️</button>
+        <button class="admin-btn danger" style="padding:6px 10px;font-size:11px;margin-left:4px" onclick="deleteProduct(${p.id})">🗑️</button>
+      </div>
+    `).join('');
+    return `<div class="cat-label" style="margin-top:10px">${CAT_ICONS[cat]||''} ${cat}</div>${rows}`;
+  }).join('');
+}
+
+function toggleStock(id) {
+  const p = state.products.find(p => p.id === id);
+  if (p) p.stock = !p.stock;
+  save();
+  renderAdmin(); renderProductsTable();
+  renderProducts();
+}
+
+function resetStock() {
+  if (!confirm('Resetar estoque de todos os produtos para disponível?')) return;
+  state.products.forEach(p => p.stock = true);
+  save();
+  renderAdmin(); renderProductsTable();
+  renderProducts();
+  showToast('✅ Estoque resetado!');
+}
+
+function clearDayData() {
+  if (!confirm('Limpar TODAS as vendas do dia? Esta ação não pode ser desfeita!')) return;
+  state.sales = [];
+  save();
+  renderAdmin(); renderProductsTable();
+  updatePendingBadge();
+  showToast('🗑️ Dados do dia limpos.');
+}
+
+function openEditProduct(id) {
+  const p = state.products.find(p => p.id === id);
+  if (!p) return;
+  openModal(`
+    <div class="modal-title">✏️ Editar produto</div>
+    <div class="modal-scroll" style="display:flex;flex-direction:column;gap:10px">
+      <div class="edit-field"><label class="edit-label">Nome</label><input class="edit-input" id="ep-name" value="${p.name}"></div>
+      <div class="edit-field"><label class="edit-label">Categoria</label>
+        <select class="edit-input" id="ep-cat">
+          <option ${p.cat==='Galetos'?'selected':''}>Galetos</option>
+          <option ${p.cat==='Espetinhos'?'selected':''}>Espetinhos</option>
+          <option ${p.cat==='Bebidas'?'selected':''}>Bebidas</option>
+          <option ${p.cat==='Acompanhamentos'?'selected':''}>Acompanhamentos</option>
+        </select>
+      </div>
+      <div class="edit-field"><label class="edit-label">Emoji/Ícone</label><input class="edit-input" id="ep-icon" value="${p.icon}" maxlength="4" style="font-size:24px;text-align:center"></div>
+      <div class="edit-field"><label class="edit-label">Preço (R$)</label><input class="edit-input" id="ep-price" type="number" step="0.5" value="${p.price}"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="saveEditProduct(${p.id})">Salvar</button>
+    </div>
+  `);
+}
+
+function saveEditProduct(id) {
+  const p = state.products.find(p => p.id === id);
+  if (!p) return;
+  p.name  = document.getElementById('ep-name').value.trim() || p.name;
+  p.cat   = document.getElementById('ep-cat').value;
+  p.icon  = document.getElementById('ep-icon').value.trim() || p.icon;
+  p.price = parseFloat(document.getElementById('ep-price').value) || p.price;
+  save();
+  closeModal();
+  renderAdmin(); renderProductsTable();
+  renderProducts();
+  showToast('✅ Produto atualizado!');
+}
+
+function openAddProduct() {
+  openModal(`
+    <div class="modal-title">➕ Novo produto</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="edit-field"><label class="edit-label">Nome</label><input class="edit-input" id="np-name" placeholder="Nome do produto"></div>
+      <div class="edit-field"><label class="edit-label">Categoria</label>
+        <select class="edit-input" id="np-cat">
+          <option>Galetos</option><option>Espetinhos</option><option>Bebidas</option><option>Acompanhamentos</option>
+        </select>
+      </div>
+      <div class="edit-field"><label class="edit-label">Emoji</label><input class="edit-input" id="np-icon" placeholder="🍗" maxlength="4" style="font-size:24px;text-align:center"></div>
+      <div class="edit-field"><label class="edit-label">Preço (R$)</label><input class="edit-input" id="np-price" type="number" step="0.5" placeholder="0.00"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="addProduct()">Adicionar</button>
+    </div>
+  `);
+}
+
+function addProduct() {
+  const name  = document.getElementById('np-name').value.trim();
+  const cat   = document.getElementById('np-cat').value;
+  const icon  = document.getElementById('np-icon').value.trim() || '🍽️';
+  const price = parseFloat(document.getElementById('np-price').value) || 0;
+  if (!name || price <= 0) { showToast('Preencha nome e preço!'); return; }
+  state.products.push({id: state.nextId++, name, cat, icon, price, stock: true});
+  save();
+  closeModal();
+  renderAdmin(); renderProductsTable();
+  renderProducts();
+  showToast('✅ Produto adicionado!');
+}
+
+// ═══════ MODAL ═══════
+function openModal(html) {
+  document.getElementById('modal-box').innerHTML = html;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.add('hidden');
+}
+
+// ═══════ TOAST ═══════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function deleteProduct(id) {
+  const p = state.products.find(p => p.id === id);
+  if (!p) return;
+  if (!confirm(`Remover "${p.name}" do cardápio?`)) return;
+  state.products = state.products.filter(x => x.id !== id);
+  save();
+  renderProductsTable();
+  renderProducts();
+  showToast('🗑️ Produto removido!');
+}
+
+// ═══════ CUSTOMERS ═══════
+function upsertCustomerFromSale(name, address) {
+  const key = name.trim().toLowerCase();
+  let c = state.customers.find(x => x.name.trim().toLowerCase() === key);
+  if (!c) {
+    c = { id: state.nextCustomerId++, name: name.trim(), phone: '', addresses: [] };
+    state.customers.push(c);
+  }
+  if (address && !c.addresses.includes(address)) c.addresses.push(address);
+}
+
+function refreshClientDatalists() {
+  const dl = document.getElementById('clients-datalist');
+  if (dl) dl.innerHTML = state.customers.map(c => `<option value="${c.name.replace(/"/g,'&quot;')}"></option>`).join('');
+  refreshAddressDatalist(null);
+}
+
+function refreshAddressDatalist(customer) {
+  const dl = document.getElementById('address-datalist');
+  if (!dl) return;
+  let list = [];
+  if (customer && customer.addresses && customer.addresses.length) list = customer.addresses;
+  else list = [...new Set(state.customers.flatMap(c => c.addresses || []))];
+  dl.innerHTML = list.map(a => `<option value="${a.replace(/"/g,'&quot;')}"></option>`).join('');
+}
+
+function onClientNameInput() {
+  const name = document.getElementById('order-client').value.trim().toLowerCase();
+  const c = state.customers.find(x => x.name.trim().toLowerCase() === name);
+  const addrInput = document.getElementById('order-address');
+  if (c) {
+    if (addrInput && !addrInput.value && c.addresses && c.addresses.length) {
+      addrInput.value = c.addresses[0];
+    }
+    refreshAddressDatalist(c);
+  } else {
+    refreshAddressDatalist(null);
+  }
+  if (typeof updateConfirmEnabled === 'function') updateConfirmEnabled();
+}
+
+function renderCustomers() {
+  const list = document.getElementById('customers-list');
+  if (!list) return;
+  if (!state.customers.length) {
+    list.innerHTML = '<div class="no-data">Nenhum cliente salvo ainda. Eles serão cadastrados automaticamente ao confirmar pedidos com nome.</div>';
+    return;
+  }
+  list.innerHTML = state.customers.map(c => `
+    <div class="pending-item">
+      <div class="pi-top">
+        <span class="pi-name">👤 ${c.name}</span>
+        <span class="pi-time">${c.phone ? '📞 '+c.phone : ''}</span>
+      </div>
+      ${(c.addresses||[]).map(a => `<div class="pi-items">📍 ${a}</div>`).join('') || '<div class="pi-items" style="opacity:.6">Sem endereço salvo</div>'}
+      <div class="pi-bottom">
+        <button class="admin-btn" style="padding:6px 10px;font-size:11px" onclick="openEditCustomer(${c.id})">✏️ Editar</button>
+        <button class="admin-btn danger" style="padding:6px 10px;font-size:11px;margin-left:6px" onclick="deleteCustomer(${c.id})">🗑️ Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAddCustomer() {
+  openModal(`
+    <div class="modal-title">➕ Novo cliente</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="edit-field"><label class="edit-label">Nome</label><input class="edit-input" id="nc-name" placeholder="Nome do cliente"></div>
+      <div class="edit-field"><label class="edit-label">Telefone (opcional)</label><input class="edit-input" id="nc-phone" placeholder="(00) 00000-0000"></div>
+      <div class="edit-field"><label class="edit-label">Endereço (opcional)</label><input class="edit-input" id="nc-addr" placeholder="Rua, número, bairro..."></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="addCustomer()">Salvar</button>
+    </div>
+  `);
+}
+
+function addCustomer() {
+  const name  = document.getElementById('nc-name').value.trim();
+  const phone = document.getElementById('nc-phone').value.trim();
+  const addr  = document.getElementById('nc-addr').value.trim();
+  if (!name) { showToast('Informe o nome!'); return; }
+  const existing = state.customers.find(x => x.name.trim().toLowerCase() === name.toLowerCase());
+  if (existing) { showToast('Cliente já cadastrado.'); return; }
+  state.customers.push({ id: state.nextCustomerId++, name, phone, addresses: addr ? [addr] : [] });
+  save(); closeModal(); renderCustomers();
+  showToast('✅ Cliente salvo!');
+}
+
+function openEditCustomer(id) {
+  const c = state.customers.find(x => x.id === id);
+  if (!c) return;
+  openModal(`
+    <div class="modal-title">✏️ Editar cliente</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="edit-field"><label class="edit-label">Nome</label><input class="edit-input" id="ec-name" value="${c.name.replace(/"/g,'&quot;')}"></div>
+      <div class="edit-field"><label class="edit-label">Telefone</label><input class="edit-input" id="ec-phone" value="${(c.phone||'').replace(/"/g,'&quot;')}"></div>
+      <div class="edit-field"><label class="edit-label">Endereços (um por linha)</label><textarea class="edit-input" id="ec-addr" rows="4" style="resize:vertical">${(c.addresses||[]).join('\n')}</textarea></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="saveEditCustomer(${c.id})">Salvar</button>
+    </div>
+  `);
+}
+
+function saveEditCustomer(id) {
+  const c = state.customers.find(x => x.id === id);
+  if (!c) return;
+  c.name  = document.getElementById('ec-name').value.trim() || c.name;
+  c.phone = document.getElementById('ec-phone').value.trim();
+  c.addresses = document.getElementById('ec-addr').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  save(); closeModal(); renderCustomers();
+  showToast('✅ Cliente atualizado!');
+}
+
+function deleteCustomer(id) {
+  const c = state.customers.find(x => x.id === id);
+  if (!c) return;
+  if (!confirm(`Remover cliente "${c.name}"?`)) return;
+  state.customers = state.customers.filter(x => x.id !== id);
+  save(); renderCustomers();
+  showToast('🗑️ Cliente removido!');
+}
+
+// ═══════ PRINT REPORT ═══════
+function printReport() {
+  renderAdmin();
+  const dateEl = document.getElementById('print-date');
+  const hdr = document.getElementById('print-header');
+  const now = new Date();
+  dateEl.textContent = 'Relatório do dia • ' + now.toLocaleString('pt-BR');
+  hdr.style.display = 'block';
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { hdr.style.display = 'none'; }, 500);
+  }, 50);
+}
+
+// ═══════ HELPERS ═══════
+function fmtBRL(v) { return 'R$ ' + Number(v||0).toFixed(2).replace('.',','); }
+function fmtHora(iso) { try { return new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } }
+function fmtDataHora(iso) { try { return new Date(iso).toLocaleString('pt-BR'); } catch(e){ return ''; } }
+
+// ═══════ AUDIT LOG ═══════
+function logAudit(action, details) {
+  state.auditLog = state.auditLog || [];
+  state.auditLog.unshift({
+    id: Date.now() + Math.random(),
+    at: new Date().toISOString(),
+    user: state.isAdmin ? 'Admin/Gerente' : 'Operador PDV',
+    action, details
+  });
+  if (state.auditLog.length > 200) state.auditLog.length = 200;
+}
+
+function renderAuditLog() {
+  const el = document.getElementById('audit-list');
+  if (!el) return;
+  const log = state.auditLog || [];
+  if (!log.length) { el.innerHTML = '<div class="no-data">Sem alterações registradas ainda.</div>'; return; }
+  el.innerHTML = log.slice(0, 30).map(l => `
+    <div class="audit-item">
+      <div class="a-top"><span><strong>${l.action}</strong> — ${l.user}</span><span class="a-time">${fmtDataHora(l.at)}</span></div>
+      <div>${l.details || ''}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════ COMANDAS ═══════
+function tabTotal(t) { return (t.items||[]).reduce((s,i)=>s + (i.price||0)*(i.qty||0), 0); }
+
+function renderComandas() {
+  const listEl = document.getElementById('comandas-list');
+  const histEl = document.getElementById('comandas-history');
+  const search = (document.getElementById('cmd-search')?.value || '').trim().toLowerCase();
+  const abertas = (state.tabs||[]).filter(t => t.status === 'aberta')
+    .filter(t => !search || (t.clientName||'').toLowerCase().includes(search))
+    .sort((a,b) => (b.openedAt||'').localeCompare(a.openedAt||''));
+  if (!abertas.length) {
+    listEl.innerHTML = '<div class="no-data">Nenhuma comanda aberta.</div>';
+  } else {
+    listEl.innerHTML = abertas.map(t => {
+      const total = tabTotal(t);
+      const nItens = (t.items||[]).reduce((s,i)=>s+i.qty,0);
+      return `
+        <div class="pending-item">
+          <div class="pi-top">
+            <span class="pi-name">👤 ${t.clientName || 'Cliente'} <span class="cmd-status aberta">Aberta</span></span>
+            <span class="pi-time">🕐 aberta ${fmtHora(t.openedAt)}</span>
+          </div>
+          <div class="pi-items">${nItens} item(ns) • Comanda #${t.id}</div>
+          <div class="pi-bottom">
+            <span class="pi-total">${fmtBRL(total)}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="admin-btn" style="padding:6px 10px;font-size:11px" onclick="openTabDetail(${t.id})">👁️ Ver / Adicionar</button>
+              <button class="pi-pay-btn" onclick="closeComanda(${t.id})">✓ Fechar</button>
+              <button class="admin-btn danger" style="padding:6px 10px;font-size:11px" onclick="cancelComanda(${t.id})">✕ Cancelar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  const hist = (state.tabs||[]).filter(t => t.status !== 'aberta')
+    .filter(t => !search || (t.clientName||'').toLowerCase().includes(search))
+    .sort((a,b) => (b.closedAt||b.openedAt||'').localeCompare(a.closedAt||a.openedAt||''))
+    .slice(0, 20);
+  if (!hist.length) {
+    histEl.innerHTML = '<div class="no-data">Sem histórico.</div>';
+  } else {
+    histEl.innerHTML = hist.map(t => `
+      <div class="pending-item" style="border-left-color:${t.status==='cancelada'?'var(--danger)':'var(--dark4)'}">
+        <div class="pi-top">
+          <span class="pi-name">👤 ${t.clientName || 'Cliente'} <span class="cmd-status ${t.status}">${t.status}</span></span>
+          <span class="pi-time">${fmtDataHora(t.closedAt || t.openedAt)}</span>
+        </div>
+        <div class="pi-items">Comanda #${t.id} • ${(t.items||[]).length} item(ns)${t.saleId?' • venda #'+t.saleId:''}</div>
+        <div class="pi-bottom">
+          <span class="pi-total">${fmtBRL(tabTotal(t))}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function openNewComanda() {
+  const opts = (state.customers||[]).map(c => `<option value="${(c.name||'').replace(/"/g,'&quot;')}"></option>`).join('');
+  openModal(`
+    <div class="modal-title">🧾 Nova comanda</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="edit-field">
+        <label class="edit-label">Cliente</label>
+        <input class="edit-input" id="nt-client" list="nt-clients-dl" placeholder="Nome do cliente" autocomplete="off">
+        <datalist id="nt-clients-dl">${opts}</datalist>
+      </div>
+      <div style="font-size:11px;color:var(--beige);opacity:.7">Se o cliente já tiver uma comanda aberta, o sistema irá avisar.</div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="createComanda()">Abrir comanda</button>
+    </div>
+  `);
+  setTimeout(()=>document.getElementById('nt-client')?.focus(), 50);
+}
+
+function createComanda() {
+  const name = (document.getElementById('nt-client').value || '').trim();
+  if (!name) { showToast('Informe o nome do cliente!'); return; }
+  const existing = (state.tabs||[]).find(t => t.status==='aberta' && (t.clientName||'').toLowerCase() === name.toLowerCase());
+  if (existing) {
+    showToast('⚠️ Cliente já tem comanda aberta (#' + existing.id + ')');
+    closeModal();
+    openTabDetail(existing.id);
+    return;
+  }
+  const cust = (state.customers||[]).find(c => (c.name||'').toLowerCase() === name.toLowerCase());
+  const tab = {
+    id: state.nextTabId++,
+    clientName: name,
+    customerId: cust ? cust.id : null,
+    status: 'aberta',
+    openedAt: new Date().toISOString(),
+    closedAt: null,
+    saleId: null,
+    items: [],
+  };
+  state.tabs.push(tab);
+  if (!cust) upsertCustomerFromSale(name, '');
+  save();
+  closeModal();
+  renderComandas();
+  openTabDetail(tab.id);
+}
+
+function openTabDetail(tabId) {
+  const t = state.tabs.find(x => x.id === tabId);
+  if (!t) return;
+  const prodOpts = state.products.filter(p=>p.stock).map(p =>
+    `<option value="${p.id}">${p.icon} ${p.name} — ${fmtBRL(p.price)}</option>`
+  ).join('');
+  const itemsHtml = (t.items||[]).length ? t.items.map((i, idx) => `
+    <div class="order-item">
+      <span class="oi-icon">${i.icon||'•'}</span>
+      <span class="oi-name">${i.name}<br><span style="font-size:9px;opacity:.6">${fmtHora(i.addedAt)} • ${fmtBRL(i.price)} un.</span></span>
+      <div class="oi-controls">
+        <button class="qty-btn" onclick="tabChangeQty(${t.id}, ${idx}, -1)">−</button>
+        <span class="oi-qty">${i.qty}</span>
+        <button class="qty-btn" onclick="tabChangeQty(${t.id}, ${idx}, +1)">+</button>
+      </div>
+      <span class="oi-sub">${fmtBRL(i.price*i.qty)}</span>
+    </div>
+  `).join('') : '<div class="no-data">Nenhum item lançado ainda.</div>';
+  openModal(`
+    <div class="modal-title">🧾 Comanda #${t.id} — ${t.clientName}</div>
+    <div style="font-size:11px;color:var(--beige);opacity:.7">Aberta ${fmtDataHora(t.openedAt)}</div>
+    <div class="modal-scroll" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:6px;align-items:flex-end">
+        <div class="edit-field" style="flex:1">
+          <label class="edit-label">Adicionar produto</label>
+          <select class="edit-input" id="tab-prod">${prodOpts}</select>
+        </div>
+        <div class="edit-field" style="width:70px">
+          <label class="edit-label">Qtd</label>
+          <input class="edit-input" id="tab-qty" type="number" min="1" value="1">
+        </div>
+        <button class="modal-btn primary" style="flex:0 0 auto;padding:10px 14px" onclick="tabAddItem(${t.id})">➕</button>
+      </div>
+      <div id="tab-items">${itemsHtml}</div>
+      <div class="pay-sum-row pay-sum-total" style="border-top:1px solid var(--dark4);padding-top:8px"><span>TOTAL</span><span>${fmtBRL(tabTotal(t))}</span></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Fechar janela</button>
+      <button class="modal-btn primary" onclick="closeModal(); closeComanda(${t.id})">✓ Fechar comanda</button>
+    </div>
+  `);
+}
+
+function tabAddItem(tabId) {
+  const t = state.tabs.find(x => x.id === tabId);
+  if (!t) return;
+  const pid = parseInt(document.getElementById('tab-prod').value, 10);
+  const qty = Math.max(1, parseInt(document.getElementById('tab-qty').value, 10) || 1);
+  const p = state.products.find(x => x.id === pid);
+  if (!p) return;
+  const existing = t.items.find(i => i.id === p.id);
+  if (existing) { existing.qty += qty; }
+  else t.items.push({ id:p.id, name:p.name, icon:p.icon, price:p.price, qty, addedAt:new Date().toISOString() });
+  save();
+  openTabDetail(tabId);
+  renderComandas();
+}
+
+function tabChangeQty(tabId, idx, delta) {
+  const t = state.tabs.find(x => x.id === tabId);
+  if (!t || !t.items[idx]) return;
+  t.items[idx].qty += delta;
+  if (t.items[idx].qty <= 0) t.items.splice(idx, 1);
+  save();
+  openTabDetail(tabId);
+  renderComandas();
+}
+
+function closeComanda(tabId) {
+  const t = state.tabs.find(x => x.id === tabId);
+  if (!t) return;
+  if (!(t.items||[]).length) { showToast('Adicione itens antes de fechar!'); return; }
+  // carrega itens no order e vai para tela de pagamento
+  state.order = t.items.map(i => ({ id:i.id, name:i.name, icon:i.icon, price:i.price, qty:i.qty }));
+  state.closingTabId = t.id;
+  showScreen('payment');
+  setTimeout(() => {
+    const cli = document.getElementById('order-client'); if (cli) cli.value = t.clientName || '';
+    onClientNameInput();
+  }, 30);
+}
+
+function cancelComanda(tabId) {
+  const t = state.tabs.find(x => x.id === tabId);
+  if (!t) return;
+  if (!confirm(`Cancelar comanda #${t.id} de ${t.clientName}? Os itens serão descartados.`)) return;
+  t.status = 'cancelada';
+  t.closedAt = new Date().toISOString();
+  logAudit('comanda_cancelada', `Comanda #${t.id} (${t.clientName}) cancelada • ${fmtBRL(tabTotal(t))}`);
+  save();
+  renderComandas();
+  showToast('Comanda cancelada.');
+}
+
+// ═══════ EDITAR / EXCLUIR VENDAS (admin) ═══════
+function renderAllSales() {
+  const el = document.getElementById('all-sales-list');
+  if (!el) return;
+  const sales = [...state.sales].sort((a,b) => (b.timestamp||'').localeCompare(a.timestamp||''));
+  if (!sales.length) { el.innerHTML = '<div class="no-data">Nenhuma venda registrada.</div>'; return; }
+  el.innerHTML = sales.map(s => {
+    const itens = s.items.map(i => `${i.qty}x ${i.icon||''} ${i.name}`).join(', ');
+    const tipo = s.orderType === 'entrega' ? '🛵 Entrega' : '🏪 Retirada';
+    const status = s.paid ? `<span style="color:var(--success)">✓ Pago</span>` : `<span style="color:var(--orange)">⏳ Pendente</span>`;
+    return `
+      <div class="sale-row">
+        <div class="sr-top">
+          <div>
+            <div style="font-weight:700">#${s.id} • ${s.clientName || 'Sem nome'}</div>
+            <div style="font-size:10px;color:var(--beige);opacity:.7">${fmtDataHora(s.timestamp)} • ${tipo} • ${methodLabel(s.method)} • ${status}${s.tabId?' • comanda #'+s.tabId:''}</div>
+          </div>
+          <span class="sr-total">${fmtBRL(s.total)}</span>
+        </div>
+        <div class="sr-items">${itens}</div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="admin-btn" style="padding:6px 10px;font-size:11px" onclick="openEditSale(${s.id})">✏️ Editar</button>
+          <button class="admin-btn danger" style="padding:6px 10px;font-size:11px" onclick="confirmDeleteSale(${s.id})">🗑️ Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openEditSale(saleId) {
+  const s = state.sales.find(x => x.id === saleId);
+  if (!s) return;
+  state.editingSaleId = saleId;
+  // clone items p/ edição
+  const draft = s.items.map(i => ({...i}));
+  window._editSaleDraft = draft;
+  window._editSaleMethod = s.method;
+  renderEditSaleModal(s);
+}
+
+function renderEditSaleModal(s) {
+  const draft = window._editSaleDraft;
+  const total = draft.reduce((sum,i)=>sum + i.price*i.qty, 0);
+  const prodOpts = state.products.map(p => `<option value="${p.id}">${p.icon} ${p.name} — ${fmtBRL(p.price)}</option>`).join('');
+  const methods = ['dinheiro','pix','cartao','pendente'];
+  const methodBtns = methods.map(m => `<button class="modal-method ${window._editSaleMethod===m?'sel':''}" onclick="setEditSaleMethod('${m}')">${methodLabel(m)}</button>`).join('');
+  const itemsHtml = draft.length ? draft.map((i, idx) => `
+    <div class="order-item">
+      <span class="oi-icon">${i.icon||'•'}</span>
+      <span class="oi-name">${i.name}</span>
+      <input class="edit-input" style="width:70px;padding:4px 6px;font-size:12px" type="number" step="0.5" min="0" value="${i.price}" oninput="editSaleSetPrice(${idx}, this.value)">
+      <div class="oi-controls">
+        <button class="qty-btn" onclick="editSaleQty(${idx}, -1)">−</button>
+        <span class="oi-qty">${i.qty}</span>
+        <button class="qty-btn" onclick="editSaleQty(${idx}, +1)">+</button>
+      </div>
+      <span class="oi-sub">${fmtBRL(i.price*i.qty)}</span>
+      <button class="qty-btn" onclick="editSaleRemove(${idx})" title="Remover">🗑</button>
+    </div>
+  `).join('') : '<div class="no-data">Sem itens. Adicione abaixo.</div>';
+  openModal(`
+    <div class="modal-title">✏️ Editar venda #${s.id}</div>
+    <div class="modal-scroll" style="display:flex;flex-direction:column;gap:8px">
+      <div id="edit-sale-items">${itemsHtml}</div>
+      <div style="display:flex;gap:6px;align-items:flex-end;border-top:1px solid var(--dark4);padding-top:8px">
+        <div class="edit-field" style="flex:1">
+          <label class="edit-label">Adicionar produto</label>
+          <select class="edit-input" id="es-prod">${prodOpts}</select>
+        </div>
+        <div class="edit-field" style="width:60px">
+          <label class="edit-label">Qtd</label>
+          <input class="edit-input" id="es-qty" type="number" min="1" value="1">
+        </div>
+        <button class="modal-btn primary" style="flex:0 0 auto;padding:10px 14px" onclick="editSaleAddItem()">➕</button>
+      </div>
+      <div class="edit-field">
+        <label class="edit-label">Forma de pagamento</label>
+        <div class="modal-methods">${methodBtns}</div>
+      </div>
+      <div class="pay-sum-row pay-sum-total" style="border-top:1px solid var(--dark4);padding-top:8px"><span>NOVO TOTAL</span><span>${fmtBRL(total)}</span></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" onclick="saveEditSale(${s.id})">💾 Salvar alterações</button>
+    </div>
+  `);
+}
+
+function setEditSaleMethod(m) { window._editSaleMethod = m; const s = state.sales.find(x=>x.id===state.editingSaleId); if (s) renderEditSaleModal(s); }
+function editSaleQty(idx, delta) {
+  const d = window._editSaleDraft; if (!d[idx]) return;
+  d[idx].qty += delta;
+  if (d[idx].qty <= 0) d.splice(idx,1);
+  const s = state.sales.find(x=>x.id===state.editingSaleId); if (s) renderEditSaleModal(s);
+}
+function editSaleSetPrice(idx, val) {
+  const d = window._editSaleDraft; if (!d[idx]) return;
+  d[idx].price = parseFloat(val) || 0;
+  const s = state.sales.find(x=>x.id===state.editingSaleId); if (s) renderEditSaleModal(s);
+}
+function editSaleRemove(idx) {
+  window._editSaleDraft.splice(idx,1);
+  const s = state.sales.find(x=>x.id===state.editingSaleId); if (s) renderEditSaleModal(s);
+}
+function editSaleAddItem() {
+  const pid = parseInt(document.getElementById('es-prod').value,10);
+  const qty = Math.max(1, parseInt(document.getElementById('es-qty').value,10) || 1);
+  const p = state.products.find(x=>x.id===pid); if (!p) return;
+  const d = window._editSaleDraft;
+  const existing = d.find(i => i.id === p.id);
+  if (existing) existing.qty += qty;
+  else d.push({ id:p.id, name:p.name, icon:p.icon, price:p.price, qty });
+  const s = state.sales.find(x=>x.id===state.editingSaleId); if (s) renderEditSaleModal(s);
+}
+
+function saveEditSale(saleId) {
+  const s = state.sales.find(x=>x.id===saleId); if (!s) return;
+  const draft = window._editSaleDraft || [];
+  if (!draft.length) { showToast('A venda precisa ter ao menos 1 item.'); return; }
+  const oldTotal = s.total;
+  const oldMethod = s.method;
+  const oldItems = s.items.map(i => `${i.qty}x ${i.name}`).join(', ');
+  const newMethod = window._editSaleMethod || s.method;
+  const newTotal = draft.reduce((sum,i)=>sum + i.price*i.qty, 0);
+  s.items = draft.map(i => ({...i}));
+  s.total = newTotal;
+  s.method = newMethod;
+  s.paid = newMethod !== 'pendente';
+  s.editedAt = new Date().toISOString();
+  const newItems = s.items.map(i => `${i.qty}x ${i.name}`).join(', ');
+  logAudit('venda_editada', `Venda #${s.id}: ${fmtBRL(oldTotal)} → ${fmtBRL(newTotal)} • ${oldMethod}→${newMethod} • itens: [${oldItems}] → [${newItems}]`);
+  save();
+  closeModal();
+  renderAdmin();
+  updatePendingBadge();
+  showToast('✅ Venda atualizada!');
+}
+
+function confirmDeleteSale(saleId) {
+  const s = state.sales.find(x=>x.id===saleId); if (!s) return;
+  openModal(`
+    <div class="modal-title" style="color:var(--danger)">🗑️ Excluir venda #${s.id}?</div>
+    <div style="font-size:13px;color:var(--beige);line-height:1.5">
+      Esta ação é <strong>permanente</strong> e ficará registrada na auditoria.<br><br>
+      Cliente: <strong>${s.clientName || '—'}</strong><br>
+      Total: <strong>${fmtBRL(s.total)}</strong><br>
+      Pagamento: <strong>${methodLabel(s.method)}</strong>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="modal-btn primary" style="background:var(--danger)" onclick="doDeleteSale(${s.id})">Sim, excluir</button>
+    </div>
+  `);
+}
+
+function doDeleteSale(saleId) {
+  const s = state.sales.find(x=>x.id===saleId); if (!s) return;
+  const itens = s.items.map(i => `${i.qty}x ${i.name}`).join(', ');
+  logAudit('venda_excluida', `Venda #${s.id} (${s.clientName||'sem nome'}) • ${fmtBRL(s.total)} • ${methodLabel(s.method)} • itens: [${itens}]`);
+  state.sales = state.sales.filter(x => x.id !== saleId);
+  save();
+  closeModal();
+  renderAdmin();
+  updatePendingBadge();
+  showToast('🗑️ Venda excluída.');
+}
+
+
+(function init() {
+  load();
+  document.getElementById('main-header').style.display = 'none';
+  document.getElementById('header-nav').style.display = 'none';
+  updatePendingBadge();
+   // Close modal on overlay click — só fecha quando mousedown E mouseup ocorrem no overlay
+   // (evita fechar ao selecionar texto e soltar o mouse fora do modal)
+   (function(){
+     const overlay = document.getElementById('modal-overlay');
+     let downOnOverlay = false;
+     overlay.addEventListener('mousedown', function(e){ downOnOverlay = (e.target === overlay); });
+     overlay.addEventListener('mouseup', function(e){
+       if (downOnOverlay && e.target === overlay) closeModal();
+       downOnOverlay = false;
+     });
+   })();
+  // ENTER global: confirma modal aberto OU formulário de pagamento
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'textarea') return;
+    // 1) Modal aberto: clicar botão primário
+    const overlay = document.getElementById('modal-overlay');
+    if (!overlay.classList.contains('hidden')) {
+      const primary = overlay.querySelector('.modal-btn.primary:not([disabled])');
+      if (primary) { e.preventDefault(); primary.click(); }
+      return;
+    }
+    // 2) Tela de pagamento: confirmar venda
+    const payScreen = document.getElementById('screen-payment');
+    if (payScreen && payScreen.classList.contains('active')) {
+      const btn = document.getElementById('confirm-btn');
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+      return;
+    }
+    // 3) Login já tem handler próprio
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// HISTÓRICO DE VENDAS — Calendário mensal + drill-down por dia
+// ═══════════════════════════════════════════════════════════════
+let histCursor = new Date(); histCursor.setDate(1);
+let histSelectedDay = null; // 'YYYY-MM-DD'
+
+function histNav(delta) {
+  histCursor.setMonth(histCursor.getMonth() + delta);
+  histSelectedDay = null;
+  renderHistorico();
+}
+function histSaleDate(s) {
+  // vendas locais usam "timestamp"; vendas vindas da nuvem trazem "sold_at"
+  const iso = s.timestamp || s.sold_at || s.createdAt || s.created_at || s.date;
+  return iso ? new Date(iso) : new Date();
+}
+function histDayKey(d) {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function histFmtBRL(v) { return 'R$ ' + (Number(v)||0).toFixed(2).replace('.',','); }
+function histFmtHora(iso) { try { return new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } }
+function histFilteredSales() {
+  const incPend = document.getElementById('hist-inc-pend')?.checked ?? true;
+  const incCanc = document.getElementById('hist-inc-canc')?.checked ?? false;
+  return (state.sales||[]).filter(s => {
+    const st = s.status || (s.method === 'pendente' ? 'pendente' : 'paga');
+    if (st === 'cancelada') return incCanc;
+    if (st === 'pendente') return incPend;
+    return true;
+  });
+}
+
+function renderHistorico() {
+  const year = histCursor.getFullYear();
+  const month = histCursor.getMonth();
+  const label = histCursor.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  document.getElementById('hist-month-label').textContent = label.charAt(0).toUpperCase()+label.slice(1);
+
+  // Agrupa por dia
+  const byDay = {};
+  let monthTotal = 0;
+  const sales = histFilteredSales();
+  sales.forEach(s => {
+    const d = histSaleDate(s);
+    if (d.getFullYear() !== year || d.getMonth() !== month) return;
+    const k = histDayKey(d);
+    if (!byDay[k]) byDay[k] = { total:0, sales:[] };
+    const v = Number(s.total || 0);
+    byDay[k].total += v;
+    byDay[k].sales.push(s);
+    monthTotal += v;
+  });
+
+  // Monta grade: começa no domingo da primeira semana até o sábado da última
+  const first = new Date(year, month, 1);
+  const last = new Date(year, month+1, 0);
+  const gridStart = new Date(first); gridStart.setDate(1 - first.getDay());
+  const gridEnd = new Date(last); gridEnd.setDate(last.getDate() + (6 - last.getDay()));
+
+  let html = '<table class="hist-cal"><thead><tr>';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb','Semana'].forEach(w => html += '<th>'+w+'</th>');
+  html += '</tr></thead><tbody>';
+
+  const cur = new Date(gridStart);
+  while (cur <= gridEnd) {
+    html += '<tr>';
+    let weekTotal = 0;
+    for (let i=0; i<7; i++) {
+      const inMonth = cur.getMonth() === month;
+      const k = histDayKey(cur);
+      const day = byDay[k];
+      if (!inMonth) {
+        html += '<td class="empty"></td>';
+      } else {
+        const classes = ['day'];
+        if (day) { classes.push('has-sales'); weekTotal += day.total; }
+        if (histSelectedDay === k) classes.push('selected');
+        html += `<td class="${classes.join(' ')}" onclick="histSelectDay('${k}')">`
+             + `<div class="hc-day">${cur.getDate()}</div>`
+             + (day ? `<div class="hc-total">${histFmtBRL(day.total)}</div>` : '')
+             + '</td>';
+      }
+      cur.setDate(cur.getDate()+1);
+    }
+    html += `<td class="week-total">${weekTotal ? histFmtBRL(weekTotal) : '—'}</td>`;
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById('hist-calendar').innerHTML = html;
+  document.getElementById('hist-month-total').innerHTML = 'Total do mês: ' + histFmtBRL(monthTotal);
+
+  renderHistDay(byDay);
+}
+
+function histSelectDay(k) {
+  histSelectedDay = (histSelectedDay === k) ? null : k;
+  renderHistorico();
+}
+
+function renderHistDay(byDay) {
+  const title = document.getElementById('hist-day-title');
+  const list = document.getElementById('hist-day-list');
+  if (!histSelectedDay) { title.textContent = 'Selecione um dia'; list.innerHTML = '<div class="no-data">Clique numa data no calendário</div>'; return; }
+  const [y,m,d] = histSelectedDay.split('-');
+  title.textContent = `📆 ${d}/${m}/${y}`;
+  const day = byDay[histSelectedDay];
+  if (!day || !day.sales.length) { list.innerHTML = '<div class="no-data">Sem vendas neste dia</div>'; return; }
+  const sorted = [...day.sales].sort((a,b) => histSaleDate(a) - histSaleDate(b));
+  let html = '';
+  sorted.forEach(s => {
+    const items = (s.items || []).map(it => `${it.qty||1}× ${it.name}`).join(', ');
+    const status = s.status || (s.method==='pendente'?'pendente':'paga');
+    const badge = status==='cancelada' ? '❌ Cancelada' : status==='pendente' ? '⏳ Pendente' : '✅ Paga';
+    const pay = s.method || s.payment_method || '—';
+    const cli = s.clientName || s.customer_name || '';
+    html += `<div class="pending-item" style="display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:13px">
+        <span><b>${histFmtHora(histSaleDate(s))}</b> ${cli?'· '+cli:''}</span>
+        <span style="color:var(--orange);font-weight:bold">${histFmtBRL(s.total)}</span>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.7)">${items}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);display:flex;justify-content:space-between">
+        <span>💳 ${pay}</span><span>${badge}</span>
+      </div>
+    </div>`;
+  });
+  html += `<div style="text-align:right;margin-top:6px;font-weight:bold">Total do dia: ${histFmtBRL(day.total)}</div>`;
+  list.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SYNC COM LOVABLE CLOUD (opcional, best-effort)
+// Persistência: sempre acrescenta, nunca apaga vendas nem cardápio salvo.
+// ═══════════════════════════════════════════════════════════════
+const CLOUD_URL = 'https://ezthfrtgysrekljnpxjb.supabase.co';
+const CLOUD_KEY = 'sb_publishable_SMMZFbozG--gm2NlIe7dTA_ZQv5yuYs';
+let cloud = null; // supabase client
+let cloudSession = null;
+let cloudSyncing = false;
+
+function setCloudStatus(text, ok) {
+  const el = document.getElementById('cloud-status');
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = ok ? '#7bc47b' : 'rgba(255,255,255,0.45)';
+}
+
+async function initCloud() {
+  try {
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2');
+    cloud = mod.createClient(CLOUD_URL, CLOUD_KEY, { auth: { persistSession: true, storageKey: 'lemos_cloud_auth', autoRefreshToken: true } });
+    const { data } = await cloud.auth.getSession();
+    cloudSession = data.session || null;
+    if (cloudSession) {
+      setCloudStatus('☁️ '+ (cloudSession.user.email||'sincronizado'), true);
+      await cloudPull();
+      await cloudMigrateFromLocal();
+    } else {
+      setCloudStatus('☁️ Sincronizar (offline)');
+    }
+    cloud.auth.onAuthStateChange(async (_e, sess) => {
+      cloudSession = sess;
+      if (sess) { setCloudStatus('☁️ '+(sess.user.email||''), true); await cloudPull(); await cloudMigrateFromLocal(); }
+      else setCloudStatus('☁️ Sincronizar (offline)');
+    });
+  } catch(e) { console.warn('Cloud indisponível:', e); setCloudStatus('☁️ offline'); }
+}
+
+function openCloudLogin() {
+  const overlay = document.getElementById('modal-overlay');
+  const box = document.getElementById('modal-box');
+  const loggedIn = !!cloudSession;
+  box.innerHTML = loggedIn ? `
+    <div class="modal-title">☁️ Sincronização com a nuvem</div>
+    <div style="margin:12px 0;font-size:13px;color:rgba(255,255,255,0.75)">Conectado como <b>${cloudSession.user.email||''}</b></div>
+    <button class="admin-btn" onclick="cloudSignOut()">Sair da nuvem</button>
+    <button class="admin-btn" onclick="closeModal()">Fechar</button>
+  ` : `
+    <div class="modal-title">☁️ Entrar na nuvem</div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:10px">Faça login para sincronizar vendas, cardápio e clientes entre dispositivos. Os dados locais nunca são apagados.</div>
+    <input class="edit-input" id="cl-email" placeholder="Email" style="margin-bottom:6px">
+    <input class="edit-input" id="cl-pw" type="password" placeholder="Senha">
+    <div id="cl-err" style="color:#e77;font-size:12px;min-height:16px;margin-top:6px"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="admin-btn orange" style="flex:1" onclick="cloudSignIn()">Entrar</button>
+      <button class="admin-btn" style="flex:1" onclick="cloudSignUp()">Criar conta</button>
+    </div>
+    <button class="admin-btn" onclick="closeModal()">Cancelar</button>
+  `;
+  overlay.classList.remove('hidden');
+}
+async function cloudSignIn() {
+  const email = document.getElementById('cl-email').value.trim();
+  const pw = document.getElementById('cl-pw').value;
+  const { error } = await cloud.auth.signInWithPassword({ email, password: pw });
+  if (error) document.getElementById('cl-err').textContent = error.message;
+  else { closeModal(); showToast('Conectado à nuvem ☁️'); }
+}
+async function cloudSignUp() {
+  const email = document.getElementById('cl-email').value.trim();
+  const pw = document.getElementById('cl-pw').value;
+  const { error } = await cloud.auth.signUp({ email, password: pw, options: { emailRedirectTo: window.location.href } });
+  if (error) document.getElementById('cl-err').textContent = error.message;
+  else document.getElementById('cl-err').textContent = 'Verifique seu email para confirmar (ou desative confirmação no painel).';
+}
+async function cloudSignOut() { await cloud.auth.signOut(); closeModal(); showToast('Desconectado da nuvem'); }
+
+async function cloudPull() {
+  if (!cloud || !cloudSession || cloudSyncing) return;
+  cloudSyncing = true;
+  try {
+    const [pr, cu, sa, si, tb] = await Promise.all([
+      cloud.from('products').select('*').order('id'),
+      cloud.from('customers').select('*').order('id'),
+      cloud.from('sales').select('*').order('sold_at', { ascending:false }).limit(5000),
+      cloud.from('sale_items').select('*').limit(20000),
+      cloud.from('tabs').select('*').order('id'),
+    ]);
+    if (pr.data && pr.data.length) {
+      // merge: nunca sobrescreve produto local se cloud não tiver mesmo legacy_id
+      const byLegacy = new Map(pr.data.map(p=>[p.legacy_id, p]));
+      state.products = state.products.map(lp => {
+        const cp = byLegacy.get(lp.id);
+        return cp ? { id: lp.id, cloudId: cp.id, name: cp.name, cat: cp.category, icon: cp.icon||lp.icon, price: Number(cp.price), stock: cp.active } : lp;
+      });
+      // adiciona produtos que existem só na cloud
+      const localLegacy = new Set(state.products.map(p=>p.id));
+      pr.data.forEach(cp => {
+        if (cp.legacy_id && !localLegacy.has(cp.legacy_id)) {
+          const newId = ++state.nextId;
+          state.products.push({ id:newId, cloudId:cp.id, name:cp.name, cat:cp.category, icon:cp.icon||'🍽️', price:Number(cp.price), stock:cp.active });
+        } else if (!cp.legacy_id) {
+          const newId = ++state.nextId;
+          state.products.push({ id:newId, cloudId:cp.id, name:cp.name, cat:cp.category, icon:cp.icon||'🍽️', price:Number(cp.price), stock:cp.active });
+        }
+      });
+    }
+    if (cu.data) {
+      const known = new Set(state.customers.map(c=>c.id));
+      cu.data.forEach(cc => {
+        if (cc.legacy_id && !known.has(cc.legacy_id)) {
+          state.customers.push({ id:cc.legacy_id, cloudId:cc.id, name:cc.name, phone:cc.phone||'', address:cc.address||'' });
+        } else if (!cc.legacy_id) {
+          const newId = state.nextCustomerId++;
+          state.customers.push({ id:newId, cloudId:cc.id, name:cc.name, phone:cc.phone||'', address:cc.address||'' });
+        }
+      });
+    }
+    if (sa.data) {
+      const itemsBySale = {};
+      (si.data||[]).forEach(it => { (itemsBySale[it.sale_id] ||= []).push({ name:it.name, qty:Number(it.qty), price:Number(it.unit_price) }); });
+      const localLegacy = new Set(state.sales.map(s=>s.id));
+      sa.data.forEach(cs => {
+        if (cs.legacy_id && localLegacy.has(cs.legacy_id)) return;
+        state.sales.push({
+          id: cs.legacy_id || ('c'+cs.id),
+          cloudId: cs.id,
+          type: cs.sale_type,
+          method: cs.payment_method,
+          total: Number(cs.total),
+          status: cs.status,
+          clientName: cs.customer_name || '',
+          clientPhone: cs.customer_phone || '',
+          clientAddress: cs.customer_address || '',
+          items: itemsBySale[cs.id] || [],
+          createdAt: cs.sold_at,
+          sold_at: cs.sold_at,
+        });
+      });
+    }
+    save();
+    if (document.getElementById('screen-historico')?.classList.contains('active')) renderHistorico();
+  } catch(e) { console.warn('cloudPull error', e); }
+  finally { cloudSyncing = false; }
+}
+
+async function cloudMigrateFromLocal() {
+  if (!cloud || !cloudSession) return;
+  if (localStorage.getItem('lemos_cloud_migrated_v1')) return;
+  try {
+    // Produtos sem cloudId
+    const prodInsert = state.products.filter(p => !p.cloudId).map(p => ({
+      legacy_id: p.id, name: p.name, category: p.cat || 'Galetos', icon: p.icon || '🍽️', price: p.price, active: p.stock !== false
+    }));
+    if (prodInsert.length) {
+      const { data } = await cloud.from('products').upsert(prodInsert, { onConflict:'legacy_id' }).select();
+      if (data) data.forEach(cp => { const lp = state.products.find(x => x.id === cp.legacy_id); if (lp) lp.cloudId = cp.id; });
+    }
+    // Clientes
+    const cusInsert = state.customers.filter(c => !c.cloudId).map(c => ({ legacy_id:c.id, name:c.name, phone:c.phone||null, address:c.address||null }));
+    if (cusInsert.length) {
+      const { data } = await cloud.from('customers').upsert(cusInsert, { onConflict:'legacy_id' }).select();
+      if (data) data.forEach(cc => { const lc = state.customers.find(x=>x.id===cc.legacy_id); if (lc) lc.cloudId = cc.id; });
+    }
+    // Vendas
+    for (const s of state.sales) {
+      if (s.cloudId) continue;
+      const { data:sd, error } = await cloud.from('sales').upsert({
+        legacy_id: typeof s.id === 'number' ? s.id : null,
+        sale_type: s.type || 'mesa',
+        payment_method: s.method || null,
+        total: s.total || 0,
+        status: s.status || (s.method==='pendente'?'pendente':'paga'),
+        customer_name: s.clientName || null,
+        customer_phone: s.clientPhone || null,
+        customer_address: s.clientAddress || null,
+        sold_at: s.createdAt || new Date().toISOString(),
+        data: {},
+      }, { onConflict:'legacy_id' }).select().single();
+      if (error) { console.warn('sale upsert', error); continue; }
+      s.cloudId = sd.id;
+      if (s.items && s.items.length) {
+        await cloud.from('sale_items').insert(s.items.map(it => ({
+          sale_id: sd.id, name: it.name, qty: it.qty||1, unit_price: it.price||0, subtotal: (it.qty||1)*(it.price||0)
+        })));
+      }
+    }
+    localStorage.setItem('lemos_cloud_migrated_v1', '1');
+    save();
+    showToast('Dados migrados para a nuvem ☁️');
+  } catch(e) { console.warn('cloudMigrateFromLocal', e); }
+}
+
+// Wrapper: após salvar local, empurra novos itens pro cloud (best-effort)
+const _origSave = save;
+save = function() {
+  _origSave();
+  if (cloud && cloudSession && !cloudSyncing) { cloudPushIncremental(); }
+};
+async function cloudPushIncremental() {
+  if (!cloud || !cloudSession) return;
+  try {
+    // Push vendas novas
+    for (const s of state.sales) {
+      if (s.cloudId) continue;
+      const { data:sd, error } = await cloud.from('sales').insert({
+        legacy_id: typeof s.id === 'number' ? s.id : null,
+        sale_type: s.type || 'mesa',
+        payment_method: s.method || null,
+        total: s.total || 0,
+        status: s.status || (s.method==='pendente'?'pendente':'paga'),
+        customer_name: s.clientName || null,
+        customer_phone: s.clientPhone || null,
+        customer_address: s.clientAddress || null,
+        sold_at: s.createdAt || new Date().toISOString(),
+      }).select().single();
+      if (error) continue;
+      s.cloudId = sd.id;
+      if (s.items && s.items.length) {
+        await cloud.from('sale_items').insert(s.items.map(it => ({
+          sale_id: sd.id, name: it.name, qty: it.qty||1, unit_price: it.price||0, subtotal: (it.qty||1)*(it.price||0)
+        })));
+      }
+    }
+    // Push produtos novos
+    for (const p of state.products) {
+      if (p.cloudId) continue;
+      const { data, error } = await cloud.from('products').upsert({
+        legacy_id: p.id, name: p.name, category: p.cat||'Galetos', icon: p.icon||'🍽️', price: p.price, active: p.stock !== false
+      }, { onConflict:'legacy_id' }).select().single();
+      if (!error && data) p.cloudId = data.id;
+    }
+    for (const c of state.customers) {
+      if (c.cloudId) continue;
+      const { data, error } = await cloud.from('customers').upsert({
+        legacy_id: c.id, name: c.name, phone: c.phone||null, address: c.address||null
+      }, { onConflict:'legacy_id' }).select().single();
+      if (!error && data) c.cloudId = data.id;
+    }
+    _origSave();
+  } catch(e) { console.warn('cloudPushIncremental', e); }
+}
+
+// Inicializa cloud após primeiro paint
+window.addEventListener('load', () => { setTimeout(initCloud, 300); });
+
+</script>
+
+</body>
+</html>
